@@ -9,4 +9,3 @@ Thumbs.db
 # whisper.cpp binaries and models (download separately)
 tools/
 *.bin
-tools/

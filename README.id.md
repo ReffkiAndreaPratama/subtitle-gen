@@ -11,6 +11,7 @@ sepenuhnya lokal, tanpa cloud.
 
 - `ffmpeg` (ekstrak audio) - `winget install Gyan.FFmpeg` di Windows
 - binary whisper.cpp (`whisper-cli` / `main`) dan model (mis. `ggml-base.bin`)
+  - folder `tools/` di-ignore git, jadi binary dan model lokal bisa ditaruh di sana
 - Python 3.9+ (hanya standard library)
 
 ## Pakai

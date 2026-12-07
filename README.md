@@ -11,6 +11,7 @@ fully local, no cloud.
 
 - `ffmpeg` (audio extraction) - `winget install Gyan.FFmpeg` on Windows
 - whisper.cpp binary (`whisper-cli` / `main`) and a model (e.g. `ggml-base.bin`)
+  - `tools/` is git-ignored, so local binaries and models can live there
 - Python 3.9+ (standard library only)
 
 ## Usage
@@ -69,3 +70,30 @@ python -m pytest -q
 ## License
 
 MIT - see [LICENSE](LICENSE).
+
+## Setup lokal (Windows)
+
+```powershell
+# 1. whisper.cpp (build Windows resmi)
+#    unduh whisper-bin-x64.zip dari https://github.com/ggml-org/whisper.cpp/releases
+#    ekstrak ke .\tools\whisper\  (whisper-cli.exe ada di tools\whisper\Release\)
+
+# 2. model (contoh base ~142 MB; small lebih baik untuk bahasa Indonesia)
+#    unduh ggml-base.bin dari https://huggingface.co/ggerganov/whisper.cpp
+#    simpan di .\tools\models\ggml-base.bin
+
+# 3. ffmpeg
+winget install Gyan.FFmpeg
+
+# 4. jalankan
+python subtitle_gen.py film.mp4 --model tools\models\ggml-base.bin --lang id
+```
+
+## Hasil uji nyata
+
+Dengan whisper.cpp + model base terpasang di mesin pengembangan:
+
+- Suara sintetis (SAPI) "Selamat pagi. Ini adalah tes subtitle otomatis dari asisten PC."
+- Pipeline penuh berjalan: ffmpeg ekstrak audio -> whisper.cpp transkripsi -> SRT.
+- Hasil SRT (2 segmen, timestamp benar):
+  `00:00:00,000 --> 00:00:01,800  Salamat pagi.` (model base kurang akurat untuk Bahasa Indonesia - gunakan model small/medium untuk kualitas lebih baik).
